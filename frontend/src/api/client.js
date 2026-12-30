@@ -25,7 +25,9 @@ api.interceptors.response.use(
   (res) => res,
   async (error) => {
     const original = error.config;
-    if (error.response?.status === 401 && !original._retry) {
+    // Un 401 del login es una credencial incorrecta, no una sesión vencida: lo muestra el formulario.
+    const esLogin = original?.url === '/auth/login';
+    if (error.response?.status === 401 && !esLogin && !original._retry) {
       if (isRefreshing) {
         return new Promise((resolve, reject) => {
           failedQueue.push({ resolve, reject });

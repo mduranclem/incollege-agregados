@@ -1,9 +1,9 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate } from 'react-router-dom';
-import { format } from 'date-fns';
 import api from '../api/client';
 import EstadoBadge from '../components/EstadoBadge';
+import { formatFecha } from '../lib/fechas';
 
 const LOCALES = ['PELLEGRINI','SUR','NORTE','FISHERTON','SANTA_FE','SAN_NICOLAS','FABRICA'];
 const LOCAL_LABEL = { PELLEGRINI:'Pellegrini',SUR:'Sur',NORTE:'Norte',FISHERTON:'Fisherton',SANTA_FE:'Santa Fe',SAN_NICOLAS:'San Nicolás',FABRICA:'Fábrica' };
@@ -53,7 +53,7 @@ export default function Terminados() {
                   </div>
                   <p className="text-sm text-gray-400 mt-0.5">{p.colegio} · #{p.numeroContrato}</p>
                   <p className="text-xs text-gray-500 mt-0.5">
-                    Entrega: {format(new Date(p.fechaEntregaComprometida), 'dd/MM/yyyy')}
+                    Entrega: {formatFecha(p.fechaEntregaComprometida, 'dd/MM/yyyy')}
                   </p>
                 </div>
                 <div className="text-right shrink-0">

@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { useNavigate, useSearchParams } from 'react-router-dom';
-import { format } from 'date-fns';
 import api from '../api/client';
 import EstadoBadge from '../components/EstadoBadge';
 import ProgresoPrendas from '../components/ProgresoPrendas';
+import { formatFecha } from '../lib/fechas';
 
 const LOCALES = ['PELLEGRINI','SUR','NORTE','FISHERTON','SANTA_FE','SAN_NICOLAS','FABRICA'];
 const LOCAL_LABEL = { PELLEGRINI:'Pellegrini',SUR:'Sur',NORTE:'Norte',FISHERTON:'Fisherton',SANTA_FE:'Santa Fe',SAN_NICOLAS:'San Nicolás',FABRICA:'Fábrica' };
@@ -72,7 +72,7 @@ export default function EnProceso() {
                   </div>
                   <p className="text-sm text-gray-400 mt-0.5">{p.colegio} · #{p.numeroContrato}</p>
                   <p className="text-xs text-gray-500 mt-0.5">
-                    {LOCAL_LABEL[p.localTomoPedido]} · Entrega: {format(new Date(p.fechaEntregaComprometida), 'dd/MM/yyyy')}
+                    {LOCAL_LABEL[p.localTomoPedido]} · Entrega: {formatFecha(p.fechaEntregaComprometida, 'dd/MM/yyyy')}
                   </p>
                 </div>
                 <div className="w-full sm:w-56 shrink-0">

@@ -1,5 +1,6 @@
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
+import { formatFecha } from '../lib/fechas';
 
 const LOCAL_LABEL = { PELLEGRINI:'Pellegrini',SUR:'Sur',NORTE:'Norte',FISHERTON:'Fisherton',SANTA_FE:'Santa Fe',SAN_NICOLAS:'San Nicolás',FABRICA:'Fábrica' };
 
@@ -55,7 +56,7 @@ export default function Recibo({ pedido }) {
           <tr className="border-b border-gray-100">
             <td className="py-1.5 text-gray-500">Entrega comprometida</td>
             <td className="py-1.5 font-medium">
-              {format(new Date(pedido.fechaEntregaComprometida), "d 'de' MMMM 'de' yyyy", { locale: es })}
+              {formatFecha(pedido.fechaEntregaComprometida, "d 'de' MMMM 'de' yyyy", { locale: es })}
             </td>
           </tr>
         </tbody>

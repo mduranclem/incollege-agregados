@@ -1,18 +1,18 @@
 import { useState } from 'react';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
-import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
 import api from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import Modal from './Modal';
 import ReciboPago from './ReciboPago';
+import { formatFecha, hoyISO } from '../lib/fechas';
 
 export default function CuentaCorriente({ pedido }) {
   const { usuario } = useAuth();
   const qc = useQueryClient();
   const [modalPago, setModalPago] = useState(false);
   const [monto, setMonto] = useState('');
-  const [fecha, setFecha] = useState(new Date().toISOString().split('T')[0]);
+  const [fecha, setFecha] = useState(hoyISO());
   const [notas, setNotas] = useState('');
   const [errorPago, setErrorPago] = useState('');
   const [reciboVisible, setReciboVisible] = useState(null); // pagoId
@@ -31,7 +31,7 @@ export default function CuentaCorriente({ pedido }) {
       qc.invalidateQueries({ queryKey: ['pagos', pedido.id] });
       setModalPago(false);
       setMonto('');
-      setFecha(new Date().toISOString().split('T')[0]);
+      setFecha(hoyISO());
       setNotas('');
       setErrorPago('');
     },
@@ -102,7 +102,7 @@ export default function CuentaCorriente({ pedido }) {
                   {pago.notas && <span className="text-gray-500">· {pago.notas}</span>}
                 </div>
                 <div className="text-gray-500 text-xs mt-0.5">
-                  {format(new Date(pago.fecha), "d 'de' MMMM 'de' yyyy", { locale: es })}
+                  {formatFecha(pago.fecha, "d 'de' MMMM 'de' yyyy", { locale: es })}
                   {pago.creadoPor && ` · ${pago.creadoPor.nombre}`}
                 </div>
               </div>

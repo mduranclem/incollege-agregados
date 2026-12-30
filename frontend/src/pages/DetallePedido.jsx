@@ -9,6 +9,7 @@ import EstadoBadge from '../components/EstadoBadge';
 import Modal from '../components/Modal';
 import Recibo from '../components/Recibo';
 import CuentaCorriente from '../components/CuentaCorriente';
+import { formatFecha, formatFechaHora, hoyISO } from '../lib/fechas';
 
 const LOCAL_LABEL = { PELLEGRINI:'Pellegrini',SUR:'Sur',NORTE:'Norte',FISHERTON:'Fisherton',SANTA_FE:'Santa Fe',SAN_NICOLAS:'San Nicolás',FABRICA:'Fábrica' };
 const LOCALES = ['PELLEGRINI','SUR','NORTE','FISHERTON','SANTA_FE','SAN_NICOLAS','FABRICA'];
@@ -91,7 +92,7 @@ export default function DetallePedido() {
 
   function abrirEventoModal(prendaId, etapaNombre, tipo) {
     setEventoModal({ prendaId, etapaNombre, tipo });
-    setEventoFecha(new Date().toISOString().split('T')[0]);
+    setEventoFecha(hoyISO());
     setEventoDescripcion('');
   }
 
@@ -160,7 +161,7 @@ export default function DetallePedido() {
       <div className="card grid grid-cols-2 sm:grid-cols-3 gap-4 text-sm">
         <div><p className="text-gray-400">Local</p><p className="text-white font-medium">{LOCAL_LABEL[pedido.localTomoPedido]}</p></div>
         <div><p className="text-gray-400">Ingreso</p><p className="text-white font-medium">{format(new Date(pedido.fechaIngreso), 'dd/MM/yyyy')}</p></div>
-        <div><p className="text-gray-400">Entrega (aproximada)</p><p className="text-white font-medium">{format(new Date(pedido.fechaEntregaComprometida), 'dd/MM/yyyy')}</p></div>
+        <div><p className="text-gray-400">Entrega (aproximada)</p><p className="text-white font-medium">{formatFecha(pedido.fechaEntregaComprometida, 'dd/MM/yyyy')}</p></div>
         {pedido.telefono && (
           <div><p className="text-gray-400">Teléfono</p><p className="text-white font-medium">{pedido.telefono}</p></div>
         )}
@@ -243,7 +244,7 @@ export default function DetallePedido() {
                       <div className="ml-8 flex items-center gap-3 flex-wrap text-xs">
                         {etapa.fechaSalida ? (
                           <span className="text-gray-500 flex items-center gap-2">
-                            🚚 Se fue: {format(new Date(etapa.fechaSalida), 'dd/MM/yyyy HH:mm')}
+                            🚚 Se fue: {formatFechaHora(etapa.fechaSalida)}
                             {etapa.descripcionSalida && ` · ${etapa.descripcionSalida}`}
                             {!etapa.fechaLlegada && puedeGestionarEnvio && (
                               <button
@@ -266,7 +267,7 @@ export default function DetallePedido() {
 
                         {etapa.fechaLlegada ? (
                           <span className="text-gray-500 flex items-center gap-2">
-                            ✓ Llegó: {format(new Date(etapa.fechaLlegada), 'dd/MM/yyyy HH:mm')}
+                            ✓ Llegó: {formatFechaHora(etapa.fechaLlegada)}
                             {etapa.descripcionLlegada && ` · ${etapa.descripcionLlegada}`}
                             {puedeGestionarEnvio && (
                               <button

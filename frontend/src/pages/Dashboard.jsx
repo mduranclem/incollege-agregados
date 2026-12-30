@@ -5,6 +5,7 @@ import { es } from 'date-fns/locale';
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts';
 import api from '../api/client';
 import EstadoBadge from '../components/EstadoBadge';
+import { formatFecha } from '../lib/fechas';
 
 const LOCAL_LABEL = {
   PELLEGRINI: 'Pellegrini', SUR: 'Sur', NORTE: 'Norte', FISHERTON: 'Fisherton',
@@ -66,7 +67,7 @@ export default function Dashboard() {
                     {p.nombre} {p.apellido} — {p.colegio}
                   </span>
                   <span className="text-xs text-yellow-400">
-                    {format(new Date(p.fechaEntregaComprometida), 'dd/MM/yyyy')}
+                    {formatFecha(p.fechaEntregaComprometida, 'dd/MM/yyyy')}
                   </span>
                 </button>
               ))}
@@ -111,7 +112,7 @@ export default function Dashboard() {
                     <p className="text-xs text-gray-400">{p.colegio} · {LOCAL_LABEL[p.localTomoPedido]}</p>
                   </div>
                   <div className="text-right shrink-0">
-                    <p className="text-xs text-gray-400">{format(new Date(p.fechaEntregaComprometida), 'dd MMM', { locale: es })}</p>
+                    <p className="text-xs text-gray-400">{formatFecha(p.fechaEntregaComprometida, 'dd MMM', { locale: es })}</p>
                     <EstadoBadge estado={p.estado} />
                   </div>
                 </button>

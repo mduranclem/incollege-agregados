@@ -1,5 +1,6 @@
 import { format } from 'date-fns';
 import { es } from 'date-fns/locale';
+import { formatFecha } from '../lib/fechas';
 
 const LOCAL_LABEL = { PELLEGRINI:'Pellegrini',SUR:'Sur',NORTE:'Norte',FISHERTON:'Fisherton',SANTA_FE:'Santa Fe',SAN_NICOLAS:'San Nicolás',FABRICA:'Fábrica' };
 
@@ -48,7 +49,7 @@ export default function ReciboPago({ pedido, pago, resumen }) {
           <tr className="border-b border-gray-100">
             <td className="py-1.5 text-gray-500">Fecha de pago</td>
             <td className="py-1.5 font-medium">
-              {format(new Date(pago.fecha), "d 'de' MMMM 'de' yyyy", { locale: es })}
+              {formatFecha(pago.fecha, "d 'de' MMMM 'de' yyyy", { locale: es })}
             </td>
           </tr>
           {pago.notas && (
