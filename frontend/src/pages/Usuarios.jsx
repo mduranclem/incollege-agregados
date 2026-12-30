@@ -8,7 +8,7 @@ import { useAuth } from '../context/AuthContext';
 const LOCALES = ['PELLEGRINI','SUR','NORTE','FISHERTON','SANTA_FE','SAN_NICOLAS','FABRICA'];
 const LOCAL_LABEL = { PELLEGRINI:'Pellegrini',SUR:'Sur',NORTE:'Norte',FISHERTON:'Fisherton',SANTA_FE:'Santa Fe',SAN_NICOLAS:'San Nicolás',FABRICA:'Fábrica' };
 const ROL_LABEL = { ADMINISTRADOR:'Administrador', VENDEDOR:'Vendedor', PRODUCCION:'Producción', GERENTE:'Gerente' };
-const ROL_COLOR = { ADMINISTRADOR:'bg-brand/15 text-brand', VENDEDOR:'bg-blue-500/15 text-blue-400', PRODUCCION:'bg-purple-500/15 text-purple-400', GERENTE:'bg-yellow-500/15 text-yellow-400' };
+const ROL_COLOR = { ADMINISTRADOR:'badge-tint', VENDEDOR:'badge-gray', PRODUCCION:'badge-outline', GERENTE:'badge-outline' };
 
 const INIT_FORM = { nombre:'', email:'', password:'', rol:'VENDEDOR', localPrincipal:'' };
 
@@ -74,7 +74,7 @@ export default function Usuarios() {
   return (
     <div className="space-y-4">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold text-white">Usuarios</h1>
+        <h1 className="page-title">Usuarios</h1>
         <button onClick={abrirCrear} className="btn-primary">+ Nuevo usuario</button>
       </div>
 
@@ -84,7 +84,7 @@ export default function Usuarios() {
         <div className="card overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="text-left text-gray-400 border-b border-gray-800">
+              <tr className="text-left text-muted border-b border-line">
                 <th className="pb-3 pr-4">Nombre</th>
                 <th className="pb-3 pr-4">Email</th>
                 <th className="pb-3 pr-4">Rol</th>
@@ -95,23 +95,23 @@ export default function Usuarios() {
             </thead>
             <tbody>
               {usuarios.map((u) => (
-                <tr key={u.id} className="border-b border-gray-800/50 hover:bg-gray-800/30">
-                  <td className="py-3 pr-4 text-white font-medium">{u.nombre}</td>
-                  <td className="py-3 pr-4 text-gray-400">{u.email}</td>
+                <tr key={u.id} className="border-b border-line hover:bg-surface">
+                  <td className="py-3 pr-4 text-fg font-medium">{u.nombre}</td>
+                  <td className="py-3 pr-4 text-muted">{u.email}</td>
                   <td className="py-3 pr-4">
                     <span className={`badge ${ROL_COLOR[u.rol]}`}>{ROL_LABEL[u.rol]}</span>
                   </td>
-                  <td className="py-3 pr-4 text-gray-400">{u.localPrincipal ? LOCAL_LABEL[u.localPrincipal] : '—'}</td>
+                  <td className="py-3 pr-4 text-muted">{u.localPrincipal ? LOCAL_LABEL[u.localPrincipal] : '—'}</td>
                   <td className="py-3 pr-4">
-                    <span className={`badge ${u.activo ? 'bg-green-500/15 text-green-400' : 'bg-red-500/15 text-red-400'}`}>
+                    <span className={`badge ${u.activo ? 'badge-tint' : 'badge-red'}`}>
                       {u.activo ? 'Activo' : 'Inactivo'}
                     </span>
                   </td>
                   <td className="py-3">
                     <div className="flex gap-2">
-                      <button onClick={() => abrirEditar(u)} className="text-xs text-gray-400 hover:text-white">Editar</button>
+                      <button onClick={() => abrirEditar(u)} className="text-xs text-muted hover:text-fg">Editar</button>
                       {u.activo && u.id !== usuarioActual?.id && (
-                        <button onClick={() => desactivar.mutate(u.id)} className="text-xs text-orange-400 hover:text-orange-300">Desactivar</button>
+                        <button onClick={() => desactivar.mutate(u.id)} className="text-xs text-muted hover:text-fg">Desactivar</button>
                       )}
                       {u.id !== usuarioActual?.id && (
                         <button onClick={() => setConfirmarEliminar(u)} className="text-xs text-red-400 hover:text-red-300">Eliminar</button>
@@ -169,15 +169,15 @@ export default function Usuarios() {
       {/* Modal confirmar eliminación */}
       <Modal open={!!confirmarEliminar} onClose={() => setConfirmarEliminar(null)} title="Eliminar usuario">
         <div className="space-y-4">
-          <p className="text-gray-300">
-            ¿Estás seguro que querés eliminar a <span className="text-white font-semibold">{confirmarEliminar?.nombre}</span>?
+          <p className="text-fg-soft">
+            ¿Estás seguro que querés eliminar a <span className="text-fg font-semibold">{confirmarEliminar?.nombre}</span>?
           </p>
-          <p className="text-gray-500 text-sm">
+          <p className="text-faint text-sm">
             Esta acción es permanente. El historial del usuario se conservará con su nombre.
           </p>
           <div className="flex gap-3">
             <button
-              className="btn-primary bg-red-600 hover:bg-red-700"
+              className="btn-danger"
               onClick={() => eliminar.mutate(confirmarEliminar.id)}
               disabled={eliminar.isPending}
             >

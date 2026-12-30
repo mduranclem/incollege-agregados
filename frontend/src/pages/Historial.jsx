@@ -27,7 +27,7 @@ export default function Historial() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold text-white">Historial</h1>
+      <h1 className="page-title">Historial</h1>
 
       <div className="flex flex-wrap gap-3">
         <input
@@ -46,26 +46,26 @@ export default function Historial() {
       {isLoading ? (
         <div className="flex justify-center mt-10"><div className="w-8 h-8 border-2 border-brand border-t-transparent rounded-full animate-spin" /></div>
       ) : pedidos.length === 0 ? (
-        <div className="card text-center py-12 text-gray-400">Sin resultados</div>
+        <div className="card text-center py-12 text-muted">Sin resultados</div>
       ) : (
         <div className="space-y-3">
           {pedidos.map((p) => (
             <button
               key={p.id}
               onClick={() => navigate(`/pedidos/${p.id}`)}
-              className="card w-full text-left hover:border-gray-700 transition-colors"
+              className="card w-full text-left hover:border-brand transition-colors"
             >
               <div className="flex flex-wrap items-center gap-3">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-white font-semibold">{p.nombre} {p.apellido}</span>
-                    {p.apodo && <span className="text-gray-400 text-sm">"{p.apodo}"</span>}
+                    <span className="text-fg font-semibold">{p.nombre} {p.apellido}</span>
+                    {p.apodo && <span className="text-muted text-sm">"{p.apodo}"</span>}
                     <EstadoBadge estado={p.estado} />
                   </div>
-                  <p className="text-sm text-gray-400 mt-0.5">{p.colegio} · #{p.numeroContrato}</p>
+                  <p className="text-sm text-muted mt-0.5">{p.colegio} · #{p.numeroContrato}</p>
                   {p.motivoRechazo && <p className="text-xs text-red-400 mt-0.5">Motivo: {p.motivoRechazo}</p>}
                 </div>
-                <div className="text-right shrink-0 text-xs text-gray-500">
+                <div className="text-right shrink-0 text-xs text-faint">
                   <p>{LOCAL_LABEL[p.localTomoPedido]}</p>
                   <p>{format(new Date(p.fechaIngreso), 'dd/MM/yyyy')}</p>
                 </div>

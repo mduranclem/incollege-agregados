@@ -1,12 +1,14 @@
 import { useState } from 'react';
 import { Outlet } from 'react-router-dom';
 import Sidebar from './Sidebar';
+import Logo from './Logo';
+import Icon from './Icon';
 
 export default function Layout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="flex h-screen overflow-hidden bg-gray-950">
+    <div className="flex h-screen overflow-hidden bg-ink">
       {/* Overlay mobile */}
       {sidebarOpen && (
         <div
@@ -19,16 +21,15 @@ export default function Layout() {
 
       <div className="flex-1 flex flex-col overflow-hidden">
         {/* Top bar mobile */}
-        <header className="lg:hidden flex items-center gap-3 px-4 py-3 bg-gray-900 border-b border-gray-800">
+        <header className="lg:hidden flex items-center gap-2 px-3 py-1 bg-ink border-b-4 border-brand no-print">
           <button
             onClick={() => setSidebarOpen(true)}
-            className="p-2 rounded-lg text-gray-400 hover:text-white hover:bg-gray-800 transition-colors"
+            className="p-2 rounded-lg text-white hover:bg-white/15 transition-colors"
+            aria-label="Abrir menú"
           >
-            <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
-            </svg>
+            <Icon name="menu" className="w-6 h-6" />
           </button>
-          <span className="text-brand font-bold text-lg">InCollege</span>
+          <Logo width={180} />
         </header>
 
         <main className="flex-1 overflow-y-auto p-4 lg:p-6">

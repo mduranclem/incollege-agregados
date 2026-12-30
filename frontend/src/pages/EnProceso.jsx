@@ -28,7 +28,7 @@ export default function EnProceso() {
 
   return (
     <div className="space-y-4">
-      <h1 className="text-2xl font-bold text-white">En Proceso</h1>
+      <h1 className="page-title">En Proceso</h1>
 
       {/* Filtros */}
       <div className="flex flex-wrap gap-3">
@@ -54,24 +54,24 @@ export default function EnProceso() {
       {isLoading ? (
         <div className="flex justify-center mt-10"><div className="w-8 h-8 border-2 border-brand border-t-transparent rounded-full animate-spin" /></div>
       ) : pedidos.length === 0 ? (
-        <div className="card text-center py-12 text-gray-400">No se encontraron pedidos</div>
+        <div className="card text-center py-12 text-muted">No se encontraron pedidos</div>
       ) : (
         <div className="space-y-3">
           {pedidos.map((p) => (
             <button
               key={p.id}
               onClick={() => navigate(`/pedidos/${p.id}`)}
-              className="card w-full text-left hover:border-gray-700 transition-colors"
+              className="card w-full text-left hover:border-brand transition-colors"
             >
               <div className="flex flex-wrap items-start gap-3">
                 <div className="flex-1 min-w-0">
                   <div className="flex items-center gap-2 flex-wrap">
-                    <span className="text-white font-semibold">{p.nombre} {p.apellido}</span>
-                    {p.apodo && <span className="text-gray-400 text-sm">"{p.apodo}"</span>}
+                    <span className="text-fg font-semibold">{p.nombre} {p.apellido}</span>
+                    {p.apodo && <span className="text-muted text-sm">"{p.apodo}"</span>}
                     <EstadoBadge estado={p.estado} />
                   </div>
-                  <p className="text-sm text-gray-400 mt-0.5">{p.colegio} · #{p.numeroContrato}</p>
-                  <p className="text-xs text-gray-500 mt-0.5">
+                  <p className="text-sm text-muted mt-0.5">{p.colegio} · #{p.numeroContrato}</p>
+                  <p className="text-xs text-faint mt-0.5">
                     {LOCAL_LABEL[p.localTomoPedido]} · Entrega: {formatFecha(p.fechaEntregaComprometida, 'dd/MM/yyyy')}
                   </p>
                 </div>

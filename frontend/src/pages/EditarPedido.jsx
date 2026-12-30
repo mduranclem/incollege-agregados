@@ -113,13 +113,13 @@ export default function EditarPedido() {
 
   return (
     <div className="max-w-2xl mx-auto">
-      <button onClick={() => navigate(-1)} className="text-gray-400 hover:text-white text-sm mb-4 block">← Volver</button>
-      <h1 className="text-2xl font-bold text-white mb-6">Editar Pedido</h1>
+      <button onClick={() => navigate(-1)} className="text-muted hover:text-fg text-sm mb-4 block">← Volver</button>
+      <h1 className="page-title mb-6">Editar Pedido</h1>
 
       <form onSubmit={handleSubmit} className="space-y-6">
         {/* Datos del cliente */}
         <div className="card space-y-4">
-          <h2 className="text-sm font-semibold text-brand uppercase tracking-wide">Datos del cliente</h2>
+          <h2 className="section-title">Datos del cliente</h2>
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="label">Nombre *</label>
@@ -149,17 +149,17 @@ export default function EditarPedido() {
         {/* Prendas */}
         {form.hayEtapasCompletadas ? (
           <div className="card">
-            <h2 className="text-sm font-semibold text-brand uppercase tracking-wide mb-3">Prendas</h2>
-            <p className="text-sm text-yellow-400">Las prendas no se pueden modificar porque ya hay etapas de producción completadas.</p>
+            <h2 className="section-title mb-3">Prendas</h2>
+            <p className="text-sm text-fg font-bold">Las prendas no se pueden modificar porque ya hay etapas de producción completadas.</p>
             <div className="mt-3 space-y-1">
               {pedido.prendas.map((p) => (
-                <p key={p.id} className="text-sm text-gray-300">{p.tipo} · Talle {p.talle}</p>
+                <p key={p.id} className="text-sm text-fg-soft">{p.tipo} · Talle {p.talle}</p>
               ))}
             </div>
           </div>
         ) : (
           <div className="card space-y-4">
-            <h2 className="text-sm font-semibold text-brand uppercase tracking-wide">Prendas</h2>
+            <h2 className="section-title">Prendas</h2>
             <div className="space-y-3">
               {PRENDAS_TIPOS.map(({ key, label }) => {
                 const K = key.charAt(0).toUpperCase() + key.slice(1);
@@ -171,7 +171,7 @@ export default function EditarPedido() {
                   <div key={key}>
                     <label className="flex items-center gap-3 cursor-pointer">
                       <input type="checkbox" checked={form[tieneKey]} onChange={(e) => set(tieneKey, e.target.checked)} className="w-4 h-4 accent-brand" />
-                      <span className="text-gray-300">{label}</span>
+                      <span className="text-fg-soft">{label}</span>
                     </label>
                     {form[tieneKey] && (
                       <div className="ml-7 mt-2 space-y-3">
@@ -182,11 +182,11 @@ export default function EditarPedido() {
                         <div className="flex gap-4">
                           <label className="flex items-center gap-2 cursor-pointer">
                             <input type="checkbox" className="w-4 h-4 accent-brand" checked={form[bordadoKey]} onChange={(e) => set(bordadoKey, e.target.checked)} />
-                            <span className="text-sm text-gray-300">Bordado</span>
+                            <span className="text-sm text-fg-soft">Bordado</span>
                           </label>
                           <label className="flex items-center gap-2 cursor-pointer">
                             <input type="checkbox" className="w-4 h-4 accent-brand" checked={form[sublimadoKey]} onChange={(e) => set(sublimadoKey, e.target.checked)} />
-                            <span className="text-sm text-gray-300">DTF/ESTAMPADO</span>
+                            <span className="text-sm text-fg-soft">DTF/ESTAMPADO</span>
                           </label>
                         </div>
                       </div>
@@ -200,7 +200,7 @@ export default function EditarPedido() {
 
         {/* Datos económicos */}
         <div className="card space-y-4">
-          <h2 className="text-sm font-semibold text-brand uppercase tracking-wide">Datos económicos</h2>
+          <h2 className="section-title">Datos económicos</h2>
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="label">Costo total *</label>
@@ -212,15 +212,15 @@ export default function EditarPedido() {
             </div>
           </div>
           {form.costoTotal && form.sena && (
-            <p className="text-sm text-gray-400">
-              Saldo restante: <span className="text-white font-semibold">${(Number(form.costoTotal) - Number(form.sena)).toLocaleString('es-AR')}</span>
+            <p className="text-sm text-muted">
+              Saldo restante: <span className="text-fg font-semibold">${(Number(form.costoTotal) - Number(form.sena)).toLocaleString('es-AR')}</span>
             </p>
           )}
         </div>
 
         {/* Logística */}
         <div className="card space-y-4">
-          <h2 className="text-sm font-semibold text-brand uppercase tracking-wide">Logística</h2>
+          <h2 className="section-title">Logística</h2>
           <div className="grid grid-cols-2 gap-4">
             <div>
               <label className="label">Local donde se toma *</label>

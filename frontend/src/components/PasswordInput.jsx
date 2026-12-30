@@ -29,7 +29,7 @@ export default function PasswordInput({ className = '', ...props }) {
         type="button"
         onClick={() => setVisible((v) => !v)}
         tabIndex={-1}
-        className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white"
+        className="absolute right-3 top-1/2 -translate-y-1/2 text-muted hover:text-fg"
         aria-label={visible ? 'Ocultar contraseña' : 'Mostrar contraseña'}
       >
         <EyeIcon off={visible} />

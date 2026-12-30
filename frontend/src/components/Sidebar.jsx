@@ -2,25 +2,27 @@ import { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 import CambiarPasswordModal from './CambiarPasswordModal';
+import Logo from './Logo';
+import Icon from './Icon';
 
 const NAV = [
-  { to: '/', label: 'Dashboard', icon: '📊', exact: true },
-  { to: '/en-proceso', label: 'En Proceso', icon: '⚙️' },
-  { to: '/terminados', label: 'Terminados', icon: '📦' },
-  { to: '/historial', label: 'Historial', icon: '📋' },
+  { to: '/', label: 'Inicio', icon: 'inicio', exact: true },
+  { to: '/en-proceso', label: 'En Proceso', icon: 'proceso' },
+  { to: '/terminados', label: 'Terminados', icon: 'caja' },
+  { to: '/historial', label: 'Historial', icon: 'historial' },
 ];
 
 const NAV_VENDEDOR = [
-  { to: '/nuevo-pedido', label: 'Nuevo Pedido', icon: '➕' },
+  { to: '/nuevo-pedido', label: 'Nuevo Pedido', icon: 'mas' },
 ];
 
 const NAV_ADMIN = [
-  { to: '/nuevo-pedido', label: 'Nuevo Pedido', icon: '➕' },
-  { to: '/usuarios', label: 'Usuarios', icon: '👥' },
+  { to: '/nuevo-pedido', label: 'Nuevo Pedido', icon: 'mas' },
+  { to: '/usuarios', label: 'Usuarios', icon: 'usuarios' },
 ];
 
 const NAV_ADMINISTRADOR = [
-  { to: '/nuevo-pedido', label: 'Nuevo Pedido', icon: '➕' },
+  { to: '/nuevo-pedido', label: 'Nuevo Pedido', icon: 'mas' },
 ];
 
 const REPORTES_EMAIL = 'valeriaclementi3@gmail.com';
@@ -44,7 +46,7 @@ export default function Sidebar({ open, onClose }) {
 
   const allNav = [...NAV, ...extraNav];
   if (usuario?.email === REPORTES_EMAIL) {
-    allNav.push({ to: '/reportes', label: 'Reportes', icon: '📈' });
+    allNav.push({ to: '/reportes', label: 'Reportes', icon: 'reportes' });
   }
 
   function handleLogout() {
@@ -53,26 +55,25 @@ export default function Sidebar({ open, onClose }) {
   }
 
   return (
+    <>
     <aside
       className={`
         fixed lg:static inset-y-0 left-0 z-30
-        w-64 bg-gray-900 border-r border-gray-800
+        w-64 bg-ink text-white border-r border-line no-print
         flex flex-col
         transform transition-transform duration-200 ease-in-out
         ${open ? 'translate-x-0' : '-translate-x-full'} lg:translate-x-0
       `}
     >
       {/* Logo */}
-      <div className="flex items-center gap-3 px-6 py-5 border-b border-gray-800">
-        <div className="w-8 h-8 rounded-lg overflow-hidden flex items-center justify-center"><img src="https://i.imgur.com/M4GONM5.png" alt="InCollege" className="w-full h-full object-contain" /></div>
-        <div>
-          <p className="text-white font-bold text-sm leading-none">InCollege</p>
-          <p className="text-gray-500 text-xs">Sistema de Agregados</p>
-        </div>
+      <div className="relative px-4 pt-5 pb-4 border-b-4 border-brand">
+        <Logo />
+        <p className="font-title font-bold text-xl leading-none ml-2 mt-1">Sistema de agregados</p>
         <button
-          className="ml-auto lg:hidden text-gray-400 hover:text-white"
+          className="absolute right-2 top-2 p-2 lg:hidden text-white"
+          aria-label="Cerrar menú"
           onClick={onClose}
-        >✕</button>
+        ><Icon name="cerrar" className="w-5 h-5" /></button>
       </div>
 
       {/* Nav */}
@@ -87,12 +88,12 @@ export default function Sidebar({ open, onClose }) {
                 className={({ isActive }) =>
                   `flex items-center gap-3 px-3 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                     isActive
-                      ? 'bg-brand/15 text-brand'
-                      : 'text-gray-400 hover:text-white hover:bg-gray-800'
+                      ? 'bg-brand text-black font-bold'
+                      : 'text-white hover:bg-white/15'
                   }`
                 }
               >
-                <span>{item.icon}</span>
+                <Icon name={item.icon} className="w-5 h-5" />
                 {item.label}
               </NavLink>
             </li>
@@ -101,31 +102,31 @@ export default function Sidebar({ open, onClose }) {
       </nav>
 
       {/* User */}
-      <div className="px-4 py-4 border-t border-gray-800">
+      <div className="px-4 py-4 border-t border-white/20">
         <div className="flex items-center gap-3 mb-3">
-          <div className="w-8 h-8 bg-gray-700 rounded-full flex items-center justify-center text-sm font-bold text-brand">
+          <div className="w-8 h-8 bg-brand rounded-full flex items-center justify-center text-sm font-bold text-black">
             {usuario?.nombre?.[0]?.toUpperCase()}
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-sm font-medium text-white truncate">{usuario?.nombre}</p>
-            <p className="text-xs text-gray-400">{ROL_LABEL[usuario?.rol]}</p>
+            <p className="text-xs text-white/75">{ROL_LABEL[usuario?.rol]}</p>
           </div>
         </div>
         <button
           onClick={() => setModalPassword(true)}
-          className="w-full text-left text-sm text-gray-400 hover:text-white transition-colors px-2 py-1 rounded"
+          className="w-full flex items-center gap-2 text-sm text-white/85 hover:text-white hover:bg-white/15 transition-colors px-2 py-1.5 rounded"
         >
-          🔒 Cambiar contraseña
+          <Icon name="candado" /> Cambiar contraseña
         </button>
         <button
           onClick={handleLogout}
-          className="w-full text-left text-sm text-gray-400 hover:text-red-400 transition-colors px-2 py-1 rounded"
+          className="w-full flex items-center gap-2 text-sm text-white/85 hover:text-white hover:bg-white/15 transition-colors px-2 py-1.5 rounded"
         >
-          Cerrar sesión
+          <Icon name="salir" /> Cerrar sesión
         </button>
       </div>
-
-      <CambiarPasswordModal open={modalPassword} onClose={() => setModalPassword(false)} />
     </aside>
+    <CambiarPasswordModal open={modalPassword} onClose={() => setModalPassword(false)} />
+    </>
   );
 }

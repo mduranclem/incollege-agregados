@@ -9,6 +9,7 @@ import EstadoBadge from '../components/EstadoBadge';
 import Modal from '../components/Modal';
 import Recibo from '../components/Recibo';
 import CuentaCorriente from '../components/CuentaCorriente';
+import Icon from '../components/Icon';
 import { formatFecha, formatFechaHora, hoyISO } from '../lib/fechas';
 
 const LOCAL_LABEL = { PELLEGRINI:'Pellegrini',SUR:'Sur',NORTE:'Norte',FISHERTON:'Fisherton',SANTA_FE:'Santa Fe',SAN_NICOLAS:'San Nicolás',FABRICA:'Fábrica' };
@@ -119,7 +120,7 @@ export default function DetallePedido() {
   });
 
   if (isLoading) return <div className="flex justify-center mt-20"><div className="w-8 h-8 border-2 border-brand border-t-transparent rounded-full animate-spin" /></div>;
-  if (!pedido) return <div className="text-center mt-20 text-gray-400">Pedido no encontrado</div>;
+  if (!pedido) return <div className="text-center mt-20 text-muted">Pedido no encontrado</div>;
 
   const saldo = pedido.costoTotal - pedido.sena;
   const esAdmin = usuario?.rol === 'ADMINISTRADOR' || usuario?.rol === 'GERENTE';
@@ -131,20 +132,20 @@ export default function DetallePedido() {
       {/* Header */}
       <div className="flex items-start justify-between gap-4 flex-wrap">
         <div>
-          <button onClick={() => navigate(-1)} className="text-gray-400 hover:text-white text-sm mb-2 block">← Volver</button>
-          <h1 className="text-2xl font-bold text-white">
+          <button onClick={() => navigate(-1)} className="text-muted hover:text-fg text-sm mb-2 block">← Volver</button>
+          <h1 className="page-title">
             {pedido.nombre} {pedido.apellido}
-            {pedido.apodo && <span className="text-gray-400 font-normal text-lg ml-2">"{pedido.apodo}"</span>}
+            {pedido.apodo && <span className="text-muted text-2xl ml-2">"{pedido.apodo}"</span>}
           </h1>
-          <p className="text-gray-400">{pedido.colegio} · #{pedido.numeroContrato}</p>
+          <p className="text-muted">{pedido.colegio} · #{pedido.numeroContrato}</p>
         </div>
         <div className="flex items-center gap-2 flex-wrap">
           <EstadoBadge estado={pedido.estado} />
-          <button onClick={() => setShowRecibo(!showRecibo)} className="btn-secondary text-sm py-1.5">🖨️ Recibo</button>
+          <button onClick={() => setShowRecibo(!showRecibo)} className="btn-secondary text-sm py-1.5"><Icon name="imprimir" /> Recibo</button>
           {(usuario?.rol === 'VENDEDOR' || usuario?.rol === 'ADMINISTRADOR' || usuario?.rol === 'GERENTE') && pedido.estado !== 'ENTREGADO' && (
             <>
-              <button onClick={() => navigate(`/pedidos/${id}/editar`)} className="btn-secondary text-sm py-1.5">✏️ Editar</button>
-              <button onClick={() => setModalEliminar(true)} className="btn-danger text-sm py-1.5">🗑️ Eliminar</button>
+              <button onClick={() => navigate(`/pedidos/${id}/editar`)} className="btn-secondary text-sm py-1.5"><Icon name="editar" /> Editar</button>
+              <button onClick={() => setModalEliminar(true)} className="btn-danger text-sm py-1.5"><Icon name="borrar" /> Eliminar</button>
             </>
           )}
         </div>
@@ -159,32 +160,32 @@ export default function DetallePedido() {
 
       {/* Datos */}
       <div className="card grid grid-cols-2 sm:grid-cols-3 gap-4 text-sm">
-        <div><p className="text-gray-400">Local</p><p className="text-white font-medium">{LOCAL_LABEL[pedido.localTomoPedido]}</p></div>
-        <div><p className="text-gray-400">Ingreso</p><p className="text-white font-medium">{format(new Date(pedido.fechaIngreso), 'dd/MM/yyyy')}</p></div>
-        <div><p className="text-gray-400">Entrega (aproximada)</p><p className="text-white font-medium">{formatFecha(pedido.fechaEntregaComprometida, 'dd/MM/yyyy')}</p></div>
+        <div><p className="text-muted">Local</p><p className="text-fg font-medium">{LOCAL_LABEL[pedido.localTomoPedido]}</p></div>
+        <div><p className="text-muted">Ingreso</p><p className="text-fg font-medium">{format(new Date(pedido.fechaIngreso), 'dd/MM/yyyy')}</p></div>
+        <div><p className="text-muted">Entrega (aproximada)</p><p className="text-fg font-medium">{formatFecha(pedido.fechaEntregaComprometida, 'dd/MM/yyyy')}</p></div>
         {pedido.telefono && (
-          <div><p className="text-gray-400">Teléfono</p><p className="text-white font-medium">{pedido.telefono}</p></div>
+          <div><p className="text-muted">Teléfono</p><p className="text-fg font-medium">{pedido.telefono}</p></div>
         )}
-        <div><p className="text-gray-400">Costo total</p><p className="text-white font-medium">${pedido.costoTotal.toLocaleString('es-AR')}</p></div>
-        <div><p className="text-gray-400">Seña</p><p className="text-white font-medium">${pedido.sena.toLocaleString('es-AR')}</p></div>
-        <div><p className="text-gray-400">Saldo</p><p className={`font-medium ${saldo > 0 ? 'text-yellow-400' : 'text-green-400'}`}>${saldo.toLocaleString('es-AR')}</p></div>
+        <div><p className="text-muted">Costo total</p><p className="text-fg font-medium">${pedido.costoTotal.toLocaleString('es-AR')}</p></div>
+        <div><p className="text-muted">Seña</p><p className="text-fg font-medium">${pedido.sena.toLocaleString('es-AR')}</p></div>
+        <div><p className="text-muted">Saldo</p><p className={`font-medium ${saldo > 0 ? 'text-fg font-bold' : 'text-brand'}`}>${saldo.toLocaleString('es-AR')}</p></div>
         {pedido.localEntregaAsignado && (
-          <div><p className="text-gray-400">Local de entrega</p><p className="text-brand font-medium">{LOCAL_LABEL[pedido.localEntregaAsignado]}</p></div>
+          <div><p className="text-muted">Local de entrega</p><p className="text-brand font-medium">{LOCAL_LABEL[pedido.localEntregaAsignado]}</p></div>
         )}
         {pedido.motivoRechazo && (
-          <div className="col-span-full"><p className="text-gray-400">Motivo rechazo</p><p className="text-red-400">{pedido.motivoRechazo}</p></div>
+          <div className="col-span-full"><p className="text-muted">Motivo rechazo</p><p className="text-red-400">{pedido.motivoRechazo}</p></div>
         )}
       </div>
 
       {/* Prendas + Etapas */}
       <div className="card space-y-6">
-        <h2 className="text-sm font-semibold text-brand uppercase tracking-wide">Prendas y producción</h2>
+        <h2 className="section-title">Prendas y producción</h2>
         {pedido.prendas.map((prenda) => (
-          <div key={prenda.id} className="border border-gray-800 rounded-lg p-4">
-            <p className="font-semibold text-white mb-3">
-              {['REMERA','CHOMBA'].includes(prenda.tipo) ? '👕' : '🧥'} {prenda.tipo} · Talle {prenda.talle}
-              {prenda.tieneBordado && <span className="ml-2 text-xs badge bg-purple-500/15 text-purple-400">Bordado</span>}
-              {prenda.tieneEstampado && <span className="ml-2 text-xs badge bg-orange-500/15 text-orange-400">DTF/ESTAMPADO</span>}
+          <div key={prenda.id} className="border border-line rounded-lg p-4">
+            <p className="flex items-center flex-wrap gap-2 font-bold text-fg mb-3">
+              <Icon name={['REMERA','CHOMBA'].includes(prenda.tipo) ? 'remera' : 'abrigo'} className="w-5 h-5" /> {prenda.tipo} · Talle {prenda.talle}
+              {prenda.tieneBordado && <span className="badge badge-outline">Bordado</span>}
+              {prenda.tieneEstampado && <span className="badge badge-black">DTF/ESTAMPADO</span>}
             </p>
             <div className="space-y-2">
               {prenda.etapas.map((etapa, i) => {
@@ -197,15 +198,15 @@ export default function DetallePedido() {
                 return (
                   <div key={etapa.id} className="space-y-1.5">
                     <div className="flex items-center gap-3 flex-wrap">
-                      <div className={`w-5 h-5 rounded-full flex items-center justify-center text-xs shrink-0 ${etapa.completada ? 'bg-brand text-white' : 'bg-gray-800 text-gray-500 border border-gray-700'}`}>
+                      <div className={`w-5 h-5 rounded-full flex items-center justify-center text-xs shrink-0 ${etapa.completada ? 'bg-brand text-black' : 'bg-surface text-faint border border-line'}`}>
                         {etapa.completada ? '✓' : ''}
                       </div>
                       <div className="flex-1 min-w-[8rem]">
-                        <span className={`text-sm ${etapa.completada ? 'text-gray-300' : 'text-gray-500'}`}>
+                        <span className={`text-sm ${etapa.completada ? 'text-fg-soft' : 'text-faint'}`}>
                           {ETAPA_LABEL[etapa.nombre]}
                         </span>
                         {etapa.completada && etapa.fechaFin && (
-                          <span className="text-xs text-gray-500 ml-2">
+                          <span className="text-xs text-faint ml-2">
                             {format(new Date(etapa.fechaFin), 'dd/MM/yyyy HH:mm')}
                             {etapa.usuario && ` · ${etapa.usuario.nombre}`}
                             {etapa.taller && ` · Taller: ${etapa.taller}`}
@@ -243,8 +244,8 @@ export default function DetallePedido() {
                     {(etapa.fechaSalida || etapa.fechaLlegada || puedeGestionarEnvio) && (
                       <div className="ml-8 flex items-center gap-3 flex-wrap text-xs">
                         {etapa.fechaSalida ? (
-                          <span className="text-gray-500 flex items-center gap-2">
-                            🚚 Se fue: {formatFechaHora(etapa.fechaSalida)}
+                          <span className="text-faint flex items-center gap-2">
+                            <Icon name="envio" /> Se fue: {formatFechaHora(etapa.fechaSalida)}
                             {etapa.descripcionSalida && ` · ${etapa.descripcionSalida}`}
                             {!etapa.fechaLlegada && puedeGestionarEnvio && (
                               <button
@@ -266,7 +267,7 @@ export default function DetallePedido() {
                         ) : null}
 
                         {etapa.fechaLlegada ? (
-                          <span className="text-gray-500 flex items-center gap-2">
+                          <span className="text-faint flex items-center gap-2">
                             ✓ Llegó: {formatFechaHora(etapa.fechaLlegada)}
                             {etapa.descripcionLlegada && ` · ${etapa.descripcionLlegada}`}
                             {puedeGestionarEnvio && (
@@ -303,13 +304,13 @@ export default function DetallePedido() {
       {/* Observaciones */}
       <div className="card space-y-3 no-print">
         <div className="flex items-center justify-between">
-          <h2 className="text-sm font-semibold text-brand uppercase tracking-wide">Observaciones</h2>
+          <h2 className="section-title">Observaciones</h2>
           {esVendedor && !editandoObs && (
             <button
               onClick={() => { setObservaciones(pedido.observaciones || ''); setEditandoObs(true); }}
               className="text-xs btn-secondary py-1 px-2"
             >
-              ✏️ Editar
+              <Icon name="editar" /> Editar
             </button>
           )}
         </div>
@@ -333,33 +334,33 @@ export default function DetallePedido() {
             </div>
           </div>
         ) : (
-          <p className="text-sm text-gray-300 whitespace-pre-wrap">
-            {pedido.observaciones || <span className="text-gray-500">Sin observaciones</span>}
+          <p className="text-sm text-fg-soft whitespace-pre-wrap">
+            {pedido.observaciones || <span className="text-faint">Sin observaciones</span>}
           </p>
         )}
       </div>
 
       {/* Acciones */}
       <div className="card space-y-3 no-print">
-        <h2 className="text-sm font-semibold text-gray-400 uppercase tracking-wide">Acciones</h2>
+        <h2 className="section-title">Acciones</h2>
         <div className="flex flex-wrap gap-3">
           {pedido.estado === 'PENDIENTE_APROBACION' && (usuario?.rol === 'GERENTE' || usuario?.rol === 'ADMINISTRADOR') && (
             <>
-              <button onClick={() => setModalAprobar(true)} className="btn-primary">✅ Aprobar pedido</button>
-              <button onClick={() => setModalRechazar(true)} className="btn-danger">❌ Rechazar</button>
+              <button onClick={() => setModalAprobar(true)} className="btn-primary"><Icon name="ok" /> Aprobar pedido</button>
+              <button onClick={() => setModalRechazar(true)} className="btn-danger"><Icon name="cerrar" /> Rechazar</button>
             </>
           )}
           {pedido.estado === 'TERMINADO' && esAdmin && !pedido.localEntregaAsignado && (
-            <button onClick={() => setModalLocal(true)} className="btn-primary">📍 Asignar local de entrega</button>
+            <button onClick={() => setModalLocal(true)} className="btn-primary"><Icon name="lugar" /> Asignar local de entrega</button>
           )}
           {pedido.estado === 'TERMINADO' && esVendedor && (
             <button onClick={() => marcarRecibido.mutate()} disabled={marcarRecibido.isPending} className="btn-primary">
-              📦 Marcar como recibido en local
+              <Icon name="caja" /> Marcar como recibido en local
             </button>
           )}
           {pedido.estado === 'RECIBIDO_EN_LOCAL' && esVendedor && (
             <button onClick={() => marcarEntregado.mutate()} disabled={marcarEntregado.isPending} className="btn-primary">
-              🤝 Marcar como entregado al cliente
+              <Icon name="ok" /> Marcar como entregado al cliente
             </button>
           )}
         </div>
@@ -367,20 +368,20 @@ export default function DetallePedido() {
 
       {/* Log */}
       <div className="card">
-        <h2 className="text-sm font-semibold text-brand uppercase tracking-wide mb-4">Historial de movimientos</h2>
+        <h2 className="section-title mb-4">Historial de movimientos</h2>
         {pedido.logs.length === 0 ? (
-          <p className="text-gray-500 text-sm">Sin movimientos registrados</p>
+          <p className="text-faint text-sm">Sin movimientos registrados</p>
         ) : (
           <div className="space-y-2">
             {pedido.logs.map((l) => (
               <div key={l.id} className="flex gap-3 text-sm">
-                <span className="text-gray-500 shrink-0 w-32">
+                <span className="text-faint shrink-0 w-32">
                   {format(new Date(l.createdAt), 'dd/MM HH:mm')}
                 </span>
                 <div>
-                  <span className="text-gray-300">{l.accion}</span>
-                  {l.detalle && <span className="text-gray-500 ml-1">· {l.detalle}</span>}
-                  <span className="text-gray-600 ml-1">({l.usuario?.nombre})</span>
+                  <span className="text-fg-soft">{l.accion}</span>
+                  {l.detalle && <span className="text-faint ml-1">· {l.detalle}</span>}
+                  <span className="text-faint ml-1">({l.usuario?.nombre})</span>
                 </div>
               </div>
             ))}
@@ -390,13 +391,13 @@ export default function DetallePedido() {
 
       {/* Modal Aprobar */}
       <Modal open={modalAprobar} onClose={() => setModalAprobar(false)} title="Aprobar pedido" size="md">
-        <p className="text-gray-400 text-sm mb-4">¿Confirmás la aprobación del pedido? Las etapas de producción ya fueron configuradas por el vendedor.</p>
+        <p className="text-muted text-sm mb-4">¿Confirmás la aprobación del pedido? Las etapas de producción ya fueron configuradas por el vendedor.</p>
         <div className="space-y-2 mb-6">
           {pedido.prendas.map((p) => (
             <div key={p.id} className="flex items-center gap-3 text-sm">
-              <span className="text-white">{p.tipo} · Talle {p.talle}</span>
-              {p.tieneBordado && <span className="badge bg-purple-500/15 text-purple-400">Bordado</span>}
-              {p.tieneEstampado && <span className="badge bg-orange-500/15 text-orange-400">DTF/ESTAMPADO</span>}
+              <span className="text-fg">{p.tipo} · Talle {p.talle}</span>
+              {p.tieneBordado && <span className="badge badge-outline">Bordado</span>}
+              {p.tieneEstampado && <span className="badge badge-black">DTF/ESTAMPADO</span>}
             </div>
           ))}
         </div>
@@ -443,8 +444,8 @@ export default function DetallePedido() {
 
       {/* Modal Eliminar */}
       <Modal open={modalEliminar} onClose={() => setModalEliminar(false)} title="Eliminar pedido" size="md">
-        <p className="text-gray-400 text-sm mb-4">
-          ¿Confirmás que querés eliminar el pedido de <span className="text-white font-semibold">{pedido.nombre} {pedido.apellido}</span>? Esta acción no se puede deshacer.
+        <p className="text-muted text-sm mb-4">
+          ¿Confirmás que querés eliminar el pedido de <span className="text-fg font-semibold">{pedido.nombre} {pedido.apellido}</span>? Esta acción no se puede deshacer.
         </p>
         <div className="flex gap-3">
           <button onClick={() => eliminar.mutate()} disabled={eliminar.isPending} className="btn-danger">

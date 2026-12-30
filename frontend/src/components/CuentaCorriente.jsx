@@ -5,6 +5,7 @@ import api from '../api/client';
 import { useAuth } from '../context/AuthContext';
 import Modal from './Modal';
 import ReciboPago from './ReciboPago';
+import Icon from './Icon';
 import { formatFecha, hoyISO } from '../lib/fechas';
 
 export default function CuentaCorriente({ pedido }) {
@@ -57,7 +58,7 @@ export default function CuentaCorriente({ pedido }) {
   return (
     <div className="card space-y-4">
       <div className="flex items-center justify-between">
-        <h2 className="text-sm font-semibold text-brand uppercase tracking-wide">Cuenta corriente</h2>
+        <h2 className="section-title">Cuenta corriente</h2>
         {puedeRegistrar && (
           <button onClick={() => setModalPago(true)} className="btn-primary text-xs py-1.5 px-3">
             + Registrar pago
@@ -66,42 +67,42 @@ export default function CuentaCorriente({ pedido }) {
       </div>
 
       {/* Resumen financiero */}
-      <div className="bg-gray-900 rounded-lg p-4 space-y-2">
+      <div className="bg-surface rounded-lg p-4 space-y-2">
         <div className="flex justify-between text-sm">
-          <span className="text-gray-400">Costo total</span>
-          <span className="text-white font-medium">${resumen.costoTotal.toLocaleString('es-AR')}</span>
+          <span className="text-muted">Costo total</span>
+          <span className="text-fg font-medium">${resumen.costoTotal.toLocaleString('es-AR')}</span>
         </div>
         <div className="flex justify-between text-sm">
-          <span className="text-gray-400">Total pagado</span>
-          <span className="text-green-400 font-medium">${resumen.totalPagado.toLocaleString('es-AR')}</span>
+          <span className="text-muted">Total pagado</span>
+          <span className="text-brand font-medium">${resumen.totalPagado.toLocaleString('es-AR')}</span>
         </div>
-        <div className="flex justify-between text-base border-t border-gray-700 pt-2 mt-1">
-          <span className="font-bold text-white">
+        <div className="flex justify-between text-base border-t border-line pt-2 mt-1">
+          <span className="font-bold text-fg">
             {resumen.saldado ? 'Estado' : 'Saldo restante'}
           </span>
           {resumen.saldado ? (
-            <span className="font-bold text-green-400 bg-green-400/10 px-2 py-0.5 rounded text-sm">
+            <span className="font-bold text-brand bg-brand-tint px-2 py-0.5 rounded text-sm">
               ✓ Pagado en su totalidad
             </span>
           ) : (
-            <span className="font-bold text-yellow-400">${resumen.deudaRestante.toLocaleString('es-AR')}</span>
+            <span className="font-bold text-fg font-bold">${resumen.deudaRestante.toLocaleString('es-AR')}</span>
           )}
         </div>
       </div>
 
       {/* Tabla de pagos */}
       {resumen.pagos.length === 0 ? (
-        <p className="text-gray-500 text-sm">Sin pagos registrados</p>
+        <p className="text-faint text-sm">Sin pagos registrados</p>
       ) : (
         <div className="space-y-2">
           {resumen.pagos.map((pago) => (
-            <div key={pago.id} className="flex items-center gap-3 text-sm border-b border-gray-800 pb-2 last:border-0">
+            <div key={pago.id} className="flex items-center gap-3 text-sm border-b border-line pb-2 last:border-0">
               <div className="flex-1">
                 <div className="flex items-center gap-2">
-                  <span className="text-white font-medium">${pago.monto.toLocaleString('es-AR')}</span>
-                  {pago.notas && <span className="text-gray-500">· {pago.notas}</span>}
+                  <span className="text-fg font-medium">${pago.monto.toLocaleString('es-AR')}</span>
+                  {pago.notas && <span className="text-faint">· {pago.notas}</span>}
                 </div>
-                <div className="text-gray-500 text-xs mt-0.5">
+                <div className="text-faint text-xs mt-0.5">
                   {formatFecha(pago.fecha, "d 'de' MMMM 'de' yyyy", { locale: es })}
                   {pago.creadoPor && ` · ${pago.creadoPor.nombre}`}
                 </div>
@@ -111,15 +112,16 @@ export default function CuentaCorriente({ pedido }) {
                   onClick={() => setReciboVisible(pago.id)}
                   className="text-xs btn-secondary py-1 px-2"
                 >
-                  🖨️ Recibo
+                  <Icon name="imprimir" /> Recibo
                 </button>
                 {esAdmin && (
                   <button
                     onClick={() => eliminarPago.mutate(pago.id)}
                     disabled={eliminarPago.isPending}
+                    aria-label="Eliminar pago"
                     className="text-xs btn-danger py-1 px-2"
                   >
-                    🗑️
+                    <Icon name="borrar" />
                   </button>
                 )}
               </div>

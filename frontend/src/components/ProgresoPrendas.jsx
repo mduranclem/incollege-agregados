@@ -1,3 +1,5 @@
+import Icon from './Icon';
+
 const ETAPA_LABEL = {
   CORTE: 'Corte',
   UNION: 'Unión',
@@ -20,13 +22,13 @@ export default function ProgresoPrendas({ prendas, compact = false }) {
 
         return (
           <div key={prenda.id}>
-            <div className="flex items-center justify-between text-xs text-gray-400 mb-1">
-              <span className="font-medium text-gray-300">
-                {prenda.tipo === 'REMERA' ? '👕' : '🧥'} {prenda.tipo} T:{prenda.talle}
+            <div className="flex items-center justify-between text-xs text-muted mb-1">
+              <span className="inline-flex items-center gap-1.5 font-bold text-fg-soft">
+                <Icon name={['REMERA', 'CHOMBA'].includes(prenda.tipo) ? 'remera' : 'abrigo'} /> {prenda.tipo} T:{prenda.talle}
               </span>
               <span>{completas}/{total} etapas</span>
             </div>
-            <div className="h-1.5 bg-gray-800 rounded-full overflow-hidden">
+            <div className="h-2 bg-[#3A4141] rounded-full overflow-hidden">
               <div
                 className="h-full bg-brand rounded-full transition-all"
                 style={{ width: `${pct}%` }}
@@ -40,8 +42,8 @@ export default function ProgresoPrendas({ prendas, compact = false }) {
                     title={ETAPA_LABEL[e.nombre]}
                     className={`text-xs px-1.5 py-0.5 rounded ${
                       e.completada
-                        ? 'bg-brand/20 text-brand'
-                        : 'bg-gray-800 text-gray-500'
+                        ? 'bg-brand-tint text-brand'
+                        : 'bg-surface text-muted'
                     }`}
                   >
                     {ETAPA_LABEL[e.nombre]}

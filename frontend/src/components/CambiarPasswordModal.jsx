@@ -45,7 +45,7 @@ export default function CambiarPasswordModal({ open, onClose }) {
     <Modal open={open} onClose={handleClose} title="Cambiar contraseña" size="sm">
       {ok ? (
         <div className="space-y-4">
-          <p className="text-sm text-green-400">✅ Contraseña actualizada correctamente</p>
+          <p className="text-sm text-brand">Contraseña actualizada correctamente</p>
           <button onClick={handleClose} className="btn-primary">Cerrar</button>
         </div>
       ) : (
